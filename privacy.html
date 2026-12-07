@@ -28,19 +28,27 @@
 
 <h2>1. Information We Collect</h2>
 
-<p><strong>Account information.</strong> When you create an account, we collect your email address and a password (stored as a one-way hash — we never store your plain-text password). You may optionally provide a display name.</p>
+<p><strong>Account information.</strong> Accounts are created with Google sign-in ("Continue with Google"): Google tells us your email address and the name and picture on your Google account, and we never see your Google password. If your account signs in with an email address and a password, the password is stored as a one-way hash (we never store your plain-text password). You may optionally provide a display name.</p>
 
-<p><strong>User-submitted content.</strong> When you submit content through the app, we store the text you provide along with associated metadata such as date and time. Your content is private by default and is not shared with other users without your explicit consent.</p>
+<p><strong>What you write.</strong> When you write in the app, we store the text you provide along with details such as its date and time and, if you add them, when and where it happened. Each entry has its own privacy setting (see Section 3). Nothing you write is shown to other users unless you choose to submit it.</p>
 
-<p><strong>AI processing.</strong> When you submit content, we send it to third-party AI providers (currently OpenAI) to generate structured analysis and insights. This processing happens automatically as part of the core service. AI providers process your content under their own privacy and data processing agreements. We do not permit AI providers to use your content to train their models.</p>
+<p><strong>AI processing.</strong> Atluma uses AI services from three companies. What each one receives depends on what you do:</p>
 
-<p><strong>Derived data.</strong> We generate mathematical representations (embeddings) of your submitted content to enable search and, where you have consented, analysis across our platform. These representations do not contain your original text.</p>
+<ul>
+  <li><strong>Anthropic (Claude)</strong> runs your guide. When you send your guide a message, Anthropic receives that message, the recent messages of the same conversation, the short notes your guide keeps about your goals (see Section 3), and the text of your own entries that are not Locked, so that your guide can answer from them. A question about the wider collection also sends experiences that other people have submitted. Each message is also checked by Anthropic's model for signs of a crisis.</li>
+  <li><strong>OpenAI</strong> powers search and the spoken voice. When you search the Feed, the Star Map or the Sphere, OpenAI receives your search words. When you tap to hear a reply read aloud, OpenAI receives that reply's text. Experiences that are visible in the collection are sent to OpenAI so that they can be searched (see "Derived data") and so that groups of similar experiences can be named. Before an experience you submit is analyzed, OpenAI's safety screening checks its title and text.</li>
+  <li><strong>Google (Gemini)</strong> analyzes an experience you submit to the collection: it receives the experience's title and text, and returns a summary and a description of its kind and themes.</li>
+</ul>
 
-<p><strong>Usage data.</strong> We collect basic usage information such as which features you use, app crashes, and performance data to help us improve the product. We do not sell this data or use it for advertising.</p>
+<p>A Locked entry is never sent to any AI provider. We do not attach your name, email address or account identifier to these requests. Voice typing uses your phone's own speech recognition; Atluma's servers receive no audio. AI providers process this content under their own privacy and data processing agreements. We do not permit AI providers to use your content to train their models.</p>
 
-<p><strong>Device information.</strong> We collect your device type and operating system version for compatibility and debugging purposes.</p>
+<p><strong>Derived data.</strong> For experiences that are visible in the collection, we store mathematical representations (embeddings), made by OpenAI from their text, so that they can be searched and compared. These representations do not contain the original text. Entries that are Locked, or that only your guide can read, are not embedded.</p>
 
-<p><strong>Location.</strong> When you record an experience you may say where it happened: a town or city, or a postal code, picked from a list or typed, and, if you wish, a place near it in your own words. This is optional, and you can clear it at any time. What you enter (the town, a postal code, a place you name) is saved with that experience, with the town's own public map coordinates (the town's, not yours).</p>
+<p><strong>Usage data.</strong> The app contains no advertising, analytics or crash-reporting software. Our servers keep the technical records needed to run the service: for example that a request was made, when, and whether it succeeded, and how many times a day your account has used a feature that has a daily limit. Search words and their results are stored so that a repeated search is fast. We do not sell this data or use it for advertising.</p>
+
+<p><strong>Device information.</strong> The app does not send us a description of your device. As with any online service, our servers and hosting provider see the network address and the app version of each request, and keep them in short-lived technical logs used for security and debugging.</p>
+
+<p><strong>Location.</strong> When you record an experience you may say where it happened: a town or city, a region or an island, or a postal code, picked from a list or typed, and, if you wish, a place near it in your own words. This is optional, and you can clear it at any time. What you enter (the town, a postal code, a place you name) is saved with that experience, with the town's own public map coordinates (the town's, not yours).</p>
 
 <p>If you tap "Use my location", the app asks for your phone's approximate location (never its precise location, and never in the background) and uses it on your phone to suggest towns near you. Your phone's position is not sent to Atluma and is not stored; only the town you then pick is saved.</p>
 
@@ -50,7 +58,7 @@
   <li>To provide and operate the Atluma service</li>
   <li>To process your submitted content and generate AI-powered insights</li>
   <li>To enable personal discovery features within your own account</li>
-  <li>To enable collective analysis across contributed content (only with your explicit consent — see Section 3)</li>
+  <li>To enable analysis across the experiences people have submitted to the collection (only with your explicit consent — see Section 3)</li>
   <li>To send you optional reminders and notifications you configure</li>
   <li>To respond to support requests</li>
   <li>To improve the platform through aggregated, anonymized usage analysis</li>
@@ -60,17 +68,26 @@
 
 <h2>3. Your Consent Choices</h2>
 
-<p>You control how your submitted content is used. Each item of content is either <em>Private</em> (visible only to you, never used for collective analysis) or <em>Contributed</em> (included in platform-wide analysis). Private is the default. You can change this setting at any time.</p>
+<p>You control how each thing you write is used. Every entry has one of four settings, and you can change it at any time:</p>
 
-<p>For contributed content, you may choose to participate anonymously or with your identity attached. Anonymous is the default. Downgrading your consent level is always permitted and will be honored promptly.</p>
+<ul>
+  <li><strong>Locked.</strong> Only you can read it. Your guide cannot read it, and it is never sent to an AI provider or to Atluma Research. This is the default for diary pages (thoughts).</li>
+  <li><strong>With your guide.</strong> Your guide can read it to help you. It is never shown to other users and is not part of the collection. This is the default for experiences and notes.</li>
+  <li><strong>Submitted anonymously.</strong> The experience joins Atluma's collection, where other users can read it and it is included in analysis across the collection, without your name.</li>
+  <li><strong>Submitted with my name.</strong> The same, shown with your profile name.</li>
+</ul>
+
+<p>Nothing is submitted unless you choose it. You can stop sharing a submitted experience at any time: Atluma then stops all future use of it, but what was already analyzed or published cannot be recalled.</p>
+
+<p>Your guide also keeps short notes about your research goals and how you like to work, so that you do not have to repeat them. You can read these notes, delete any one of them, or clear them all, on the guide's Memory page in the app.</p>
 
 <h2>4. Data Sharing</h2>
 
-<p><strong>AI providers.</strong> We share submitted content text with OpenAI for processing. This is governed by OpenAI's data processing agreement. We opt out of model training where that option is available.</p>
+<p><strong>AI providers.</strong> We share content with Anthropic, OpenAI and Google for processing, as described in Section 1 ("AI processing"). This is governed by each provider's data processing agreement. We opt out of model training where that option is available.</p>
 
-<p><strong>Infrastructure providers.</strong> We use Supabase for database hosting and authentication. Your data is stored on Supabase's infrastructure under their data processing terms.</p>
+<p><strong>Infrastructure providers.</strong> We use Supabase for database hosting, sign-in, file storage and server functions. Your data is stored on Supabase's infrastructure under their data processing terms. Sign-in with Google is provided by Google. App updates are delivered through Expo's update service, and the app itself through Google Play. Submitted experiences are prepared for analysis on a server that Atluma operates.</p>
 
-<p><strong>Research partners.</strong> In the future, Atluma may work with academic research institutions. Only content you have explicitly marked as Contributed will ever be considered for research use, and only under appropriate consent documentation. We will notify you before any such partnership affects your data.</p>
+<p><strong>Research partners.</strong> In the future, Atluma may work with academic research institutions. Only experiences you have submitted to the collection will ever be considered for research use, and only under appropriate consent documentation. We will notify you before any such partnership affects your data.</p>
 
 <p><strong>Legal requirements.</strong> We may disclose information if required by law, subpoena, or other legal process — but we will notify you unless legally prohibited from doing so.</p>
 
@@ -80,7 +97,7 @@
 
 <p>Your account and submitted content are retained for as long as your account is active. You may delete individual items at any time from within the app. You may request deletion of your entire account and all associated data by contacting us at <a href="mailto:privacy@atluma.io">privacy@atluma.io</a> — we will complete deletion within 30 days.</p>
 
-<p>Content you have contributed to collective analysis may persist in anonymized, aggregated form after account deletion, consistent with the consent terms under which it was contributed.</p>
+<p>Experiences you have submitted to the collection may persist in anonymized, aggregated form after account deletion, consistent with the consent terms under which they were submitted.</p>
 
 <h2>6. Security</h2>
 
