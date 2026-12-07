@@ -40,7 +40,7 @@
   <li><strong>Google (Gemini)</strong> analyzes an experience you submit to the collection: it receives the experience's title and text, and returns a summary and a description of its kind and themes.</li>
 </ul>
 
-<p>A Locked entry is never sent to any AI provider. We do not attach your name, email address or account identifier to these requests. Voice typing uses your phone's own speech recognition; Atluma's servers receive no audio. AI providers process this content under their own privacy and data processing agreements. We do not permit AI providers to use your content to train their models.</p>
+<p>A Locked entry is never sent to any AI provider. We do not attach your name, email address or account identifier to these requests. Voice typing uses your phone's own speech recognition; Atluma's servers receive no audio. AI providers process this content under their own privacy and data processing agreements. None of the three uses what you send to train its models: model training is turned off on Atluma's accounts with Anthropic and OpenAI, and Google does not use content sent through its paid Gemini API to improve its products.</p>
 
 <p><strong>Derived data.</strong> For experiences that are visible in the collection, we store mathematical representations (embeddings), made by OpenAI from their text, so that they can be searched and compared. These representations do not contain the original text. Entries that are Locked, or that only your guide can read, are not embedded.</p>
 
@@ -83,7 +83,7 @@
 
 <h2>4. Data Sharing</h2>
 
-<p><strong>AI providers.</strong> We share content with Anthropic, OpenAI and Google for processing, as described in Section 1 ("AI processing"). This is governed by each provider's data processing agreement. We opt out of model training where that option is available.</p>
+<p><strong>AI providers.</strong> We share content with Anthropic, OpenAI and Google for processing, as described in Section 1 ("AI processing"). This is governed by each provider's data processing agreement. None of them uses your content to train its models (see Section 1).</p>
 
 <p><strong>Infrastructure providers.</strong> We use Supabase for database hosting, sign-in, file storage and server functions. Your data is stored on Supabase's infrastructure under their data processing terms. Sign-in with Google is provided by Google. App updates are delivered through Expo's update service, and the app itself through Google Play. Submitted experiences are prepared for analysis on a server that Atluma operates.</p>
 
